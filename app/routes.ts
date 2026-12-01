@@ -2,5 +2,8 @@ import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
 export default [
   index("routes/root-redirect.tsx"), // "/" → "/it"
-  route(":lang", "routes/home.tsx"), // /it, /en, /uk
+  route(":lang", "routes/lang-layout.tsx", [
+    index("routes/home.tsx"), // /it, /en, /uk
+    route("tour", "routes/tour.tsx"), // /it/tour, /en/tour, /uk/tour
+  ]),
 ] satisfies RouteConfig;

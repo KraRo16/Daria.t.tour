@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import type { Route } from "./+types/home";
 import { defaultLang, getT, isLang } from "~/i18n/ui";
-import { Nav } from "~/components/layout/Nav";
+// import { Nav } from "~/components/layout/Nav";
 import { Hero } from "~/components/hero/Hero";
 import { About } from "~/components/sections/About";
 import { Principles } from "~/components/sections/Principles";
@@ -10,7 +10,7 @@ import { How } from "~/components/sections/How";
 import { Reviews } from "~/components/sections/Reviews";
 import { Faq } from "~/components/sections/Faq";
 import { Cta } from "~/components/sections/Cta";
-import { Footer } from "~/components/layout/Footer";
+// import { Footer } from "~/components/layout/Footer";
 
 export function meta({ params }: Route.MetaArgs) {
   const lang = isLang(params.lang) ? params.lang : defaultLang;
@@ -25,18 +25,14 @@ export default function Home() {
 
   return (
     <>
-      <Nav lang={lang} />
-      <main>
-        <Hero lang={lang} />
-        <About lang={lang} />
-        <Principles lang={lang} />
-        <MapSection lang={lang} />
-        <How lang={lang} />
-        <Reviews lang={lang} />
-        <Faq lang={lang} />
-        <Cta lang={lang} />
-      </main>
-      <Footer lang={lang} />
+      <Hero lang={lang} />
+      <About lang={lang} />
+      <Principles lang={lang} />
+      <MapSection lang={lang} />
+      <How lang={lang} />
+      <Reviews lang={lang} />
+      <Faq lang={lang} />
+      <Cta lang={lang} />
     </>
   );
 }

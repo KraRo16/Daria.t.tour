@@ -2,6 +2,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration, useParams } from "reac
 import "@fontsource-variable/inter";
 import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/caveat/600.css";
 import "./styles/tokens.css";
 import "./styles/global.css";
 import { defaultLang, isLang } from "~/i18n/ui";

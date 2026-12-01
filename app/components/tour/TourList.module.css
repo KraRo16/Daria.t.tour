@@ -1,0 +1,61 @@
+.section {
+    padding: 4vh max(5vw, calc((100vw - 1240px) / 2)) 10vh;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--card);
+    overflow: hidden;
+}
+
+.seg button {
+    padding: 7px 16px;
+    font-size: 13px;
+}
+
+.seg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--card);
+    font-size: 13px;
+}
+
+.chip[aria-pressed="true"] {
+    background: var(--ac);
+    border-color: var(--ac);
+    color: #2b2118;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.empty {
+    color: var(--mut);
+    padding: 40px 0;
+    text-align: center;
+}

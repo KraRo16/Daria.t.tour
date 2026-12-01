@@ -54,6 +54,15 @@
     color: var(--bg);
 }
 
+.links a {
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.links a.cur {
+    border-bottom-color: var(--ac2);
+}
+
 @media (max-width: 760px) {
     .links {
         display: none;

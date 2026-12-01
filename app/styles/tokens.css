@@ -17,6 +17,7 @@
     --map-stroke: var(--br);
     --font-serif: "Cormorant Garamond", Georgia, serif;
     --font-sans: "Inter Variable", system-ui, sans-serif;
+    --font-hand: "Caveat", cursive;
     color-scheme: light dark;
 }
 

@@ -1,32 +1,36 @@
-import { Link } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { languages, getT, type Lang } from "~/i18n/ui";
 import logo from "~/assets/logo.png";
 import s from "./Nav.module.css";
 
 export function Nav({ lang }: { lang: Lang }) {
   const t = getT(lang);
+  const { pathname } = useLocation();
+  const rest = pathname.replace(/^\/[^/]+/, ""); // "" на главной, "/tour" на странице туров
   return (
     <nav className={s.nav}>
-      <a className={s.logo} href="#top">
+      <Link className={s.logo} to={`/${lang}`}>
         <img src={logo} alt="" width={38} height={38} />
         Daria Romanenko Tour
-      </a>
+      </Link>
       <ul className={s.links}>
         <li>
-          <a href="#chi">{t("nav.about")}</a>
+          <Link to={`/${lang}#chi`}>{t("nav.about")}</Link>
         </li>
         <li>
-          <a href="#mappa">{t("nav.tours")}</a>
+          <NavLink to={`/${lang}/tour`} className={({ isActive }) => (isActive ? s.cur : undefined)}>
+            {t("nav.tours")}
+          </NavLink>
         </li>
         <li>
-          <a href="#contatti">{t("nav.contact")}</a>
+          <Link to={`/${lang}#contatti`}>{t("nav.contact")}</Link>
         </li>
       </ul>
       <div className={s.lang}>
         {(Object.keys(languages) as Lang[]).map((l) => (
           <Link
             key={l}
-            to={`/${l}`}
+            to={`/${l}${rest}`}
             reloadDocument
             hrefLang={l}
             aria-current={l === lang ? "true" : undefined}
