@@ -2,6 +2,19 @@
     padding: 4vh max(5vw, calc((100vw - 1240px) / 2)) 10vh;
 }
 
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+    gap: 3vw;
+    align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
 .filters {
     display: flex;
     gap: 12px;
