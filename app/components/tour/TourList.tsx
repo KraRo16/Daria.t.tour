@@ -5,6 +5,7 @@ import { TourCard } from "./TourCard";
 import { useDay } from "~/state/day";
 import { TourDialog } from "./TourDialog";
 import { DayPanel } from "./DayPanel";
+import { OrderDialog, type OrderRequest } from "./OrderDialog";
 import s from "./TourList.module.css";
 
 export function TourList({ lang }: { lang: Lang }) {
@@ -12,7 +13,8 @@ export function TourList({ lang }: { lang: Lang }) {
   const [city, setCity] = useState<City | "all">("all");
   const [theme, setTheme] = useState<Theme | null>(null);
   const [open, setOpen] = useState<Tour | null>(null);
-  const { inDay } = useDay();
+  const [order, setOrder] = useState<OrderRequest | null>(null);
+  const { inDay, dayIds } = useDay();
 
   const visible = tours.filter(
     (x) => (city === "all" || x.city === city) && (theme === null || x.themes.includes(theme)),
@@ -57,10 +59,16 @@ export function TourList({ lang }: { lang: Lang }) {
           )}
         </div>
 
-        <DayPanel lang={lang} onOpen={setOpen} />
+        <DayPanel lang={lang} onOpen={setOpen} onOrder={() => setOrder({ ids: dayIds, day: true, key: Date.now() })} />
       </div>
 
-      <TourDialog tour={open} lang={lang} onClose={() => setOpen(null)} />
+      <TourDialog
+        tour={open}
+        lang={lang}
+        onClose={() => setOpen(null)}
+        onOrder={(tour) => setOrder({ ids: [tour.id], day: false, key: Date.now() })}
+      />
+      <OrderDialog order={order} lang={lang} onClose={() => setOrder(null)} />
     </section>
   );
 }
