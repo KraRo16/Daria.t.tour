@@ -11,6 +11,7 @@
     --soft: var(--bg2);
     --soft-line: transparent;
     --raised: var(--card);
+    --ac-text: #b45309;
     --map-land: var(--card);
     --map-neighbor: var(--bg2);
     --map-mini: var(--bg2);
@@ -36,5 +37,6 @@
         --soft: #43341f;
         --soft-line: rgba(255, 243, 214, 0.2);
         --raised: #43341f;
+        --ac-text: #d97706;
     }
 }

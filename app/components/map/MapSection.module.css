@@ -123,6 +123,6 @@
 .dist {
     margin-top: 12px;
     font-size: 13px;
-    color: var(--ac2);
+    color: var(--ac-text);
     letter-spacing: 0.04em;
 }

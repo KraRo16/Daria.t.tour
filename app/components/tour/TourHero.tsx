@@ -128,7 +128,7 @@ export function TourHero({ lang }: { lang: Lang }) {
             >
               <span className={s.cl} />
               <span className={s.fr}>
-                <img src={tour.image} alt="" />
+                <img src={tour.thumb} alt="" />
               </span>
               <em className={s.cap}>{tour.name}</em>
             </div>

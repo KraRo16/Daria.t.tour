@@ -28,6 +28,7 @@ export function TourDialog({ tour, lang, onClose, onOrder }: Props) {
     <dialog
       ref={ref}
       className={s.dialog}
+      aria-label={tour?.name}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose(); // клик по затемнённому фону

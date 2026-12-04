@@ -11,11 +11,12 @@ import { Reviews } from "~/components/sections/Reviews";
 import { Faq } from "~/components/sections/Faq";
 import { Cta } from "~/components/sections/Cta";
 // import { Footer } from "~/components/layout/Footer";
+import { pageMeta } from "~/lib/seo";
 
 export function meta({ params }: Route.MetaArgs) {
   const lang = isLang(params.lang) ? params.lang : defaultLang;
   const t = getT(lang);
-  return [{ title: t("meta.title") }, { name: "description", content: t("meta.description") }];
+    return pageMeta({ lang, path: "", title: t("meta.title"), description: t("meta.description") });
 }
 
 export default function Home() {

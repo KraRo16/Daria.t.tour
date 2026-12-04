@@ -6,6 +6,13 @@ import centroStorico from "~/assets/tours/centro-storico.jpg";
 import pinacotecaBrera from "~/assets/tours/pinacoteca-di-brera.jpg";
 import palazzoCitterio from "~/assets/tours/palazzo-citterio.jpg";
 
+import cittaAltaSm from "~/assets/tours/citta-alta-sm.jpg";
+import accademiaCarraraSm from "~/assets/tours/accademia-carrara-sm.jpg";
+import gamecSm from "~/assets/tours/gamec-sm.jpg";
+import centroStoricoSm from "~/assets/tours/centro-storico-sm.jpg";
+import pinacotecaBreraSm from "~/assets/tours/pinacoteca-di-brera-sm.jpg";
+import palazzoCitterioSm from "~/assets/tours/palazzo-citterio-sm.jpg";
+
 export type City = "bergamo" | "milano";
 export const cities: City[] = ["bergamo", "milano"];
 
@@ -39,6 +46,7 @@ interface TourSource {
   maxGroup?: number; // не указан → на главной строка скрыта, на странице Tour берётся DEFAULT_MAX_PEOPLE
   gradient: string; // фон на время загрузки фото
   image: string;
+  thumb: string;
   imagePosition: string; // какая часть кадра остаётся видимой при обрезке (object-position)
   subtitle: L10n;
   description: L10n;
@@ -63,6 +71,7 @@ const source: TourSource[] = [
     themes: ["architecture", "history"],
     gradient: "linear-gradient(160deg,#ffd27a,#e58a2e 55%,#7a3b22)",
     image: cittaAlta,
+    thumb: cittaAltaSm,
     imagePosition: "52% 50%",
     subtitle: {
       it: "Centro storico di Bergamo",
@@ -95,12 +104,7 @@ const source: TourSource[] = [
         label: { it: "Con la Basilica", en: "With the Basilica", uk: "З базилікою" },
         durationH: 2,
         price: 180,
-        stops: [
-          "Piazza Vecchia",
-          "Duomo · Cappella Colleoni",
-          "Basilica di Santa Maria Maggiore",
-          "Mura venete",
-        ],
+        stops: ["Piazza Vecchia", "Duomo · Cappella Colleoni", "Basilica di Santa Maria Maggiore", "Mura venete"],
         extras: { ticket: "museumChurches", audioguide: 2.5 },
       },
     ],
@@ -112,6 +116,7 @@ const source: TourSource[] = [
     themes: ["painting"],
     gradient: "linear-gradient(160deg,#f2a65a,#b5532f 55%,#4a2418)",
     image: accademiaCarrara,
+    thumb: accademiaCarraraSm,
     imagePosition: "50% 25%",
     maxGroup: 25,
     subtitle: {
@@ -142,6 +147,7 @@ const source: TourSource[] = [
     themes: ["contemporary"],
     gradient: "linear-gradient(160deg,#ffe066,#f08a1c 50%,#b83a2a)",
     image: gamec,
+    thumb: gamecSm,
     imagePosition: "50% 50%",
     maxGroup: 20,
     subtitle: {
@@ -181,6 +187,7 @@ const source: TourSource[] = [
     themes: ["architecture", "history"],
     gradient: "linear-gradient(160deg,#ffe9a8,#e9b44c 55%,#7b5a2a)",
     image: centroStorico,
+    thumb: centroStoricoSm,
     imagePosition: "50% 40%",
     maxGroup: 25,
     subtitle: {
@@ -236,6 +243,7 @@ const source: TourSource[] = [
     themes: ["painting"],
     gradient: "linear-gradient(160deg,#f7c873,#c56a3a 55%,#4d2a1c)",
     image: pinacotecaBrera,
+    thumb: pinacotecaBreraSm,
     imagePosition: "50% 40%",
     maxGroup: 25,
     subtitle: {
@@ -277,6 +285,7 @@ const source: TourSource[] = [
     themes: ["contemporary"],
     gradient: "linear-gradient(160deg,#ffd45c,#ee8f1e 45%,#8a3b4a)",
     image: palazzoCitterio,
+    thumb: palazzoCitterioSm,
     imagePosition: "50% 35%",
     maxGroup: 20,
     subtitle: {

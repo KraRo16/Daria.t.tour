@@ -38,7 +38,7 @@ export function MapSection({ lang }: { lang: Lang }) {
                 <li key={tour.id}>
                   <img
                     className={s.thumb}
-                    src={tour.image}
+                    src={tour.thumb}
                     alt=""
                     width={56}
                     height={56}

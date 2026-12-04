@@ -42,7 +42,7 @@ button {
     font-size: 12px;
     letter-spacing: 0.28em;
     text-transform: uppercase;
-    color: var(--ac2);
+    color: var(--ac-text);
     margin-bottom: 22px;
 }
 
@@ -91,4 +91,38 @@ button {
 
 body:has(dialog[open]) {
     overflow: hidden;
+}
+
+.skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    transition: top 0.2s;
+}
+
+.skip:focus {
+    top: 12px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--ac);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

@@ -16,7 +16,7 @@ export function TourCard({ tour, lang, index, inDay = false, onOpen }: Props) {
   return (
     <article className={`${s.card} ${inDay ? s.in : ""}`} style={{ animationDelay: `${index * 70}ms` }}>
       <div className={s.photo}>
-        <img src={tour.image} alt="" loading="lazy" style={{ objectPosition: tour.imagePosition }} />
+        <img src={tour.thumb} alt="" loading="lazy" style={{ objectPosition: tour.imagePosition }} />
         <span className={s.badge} data-city={tour.city}>
           {t(`city.${tour.city}` as const)}
         </span>

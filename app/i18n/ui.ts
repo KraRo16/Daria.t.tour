@@ -163,6 +163,7 @@ const ui = {
     "cta.button": "Scrivimi",
     "cta.phone": "Cellulare",
     "cta.where": "Dove",
+    "a11y.skip": "Vai al contenuto",
   },
   en: {
     "meta.title": "Daria Romanenko Tour — Guide in Milan and Bergamo",
@@ -319,6 +320,7 @@ const ui = {
     "cta.button": "Write to me",
     "cta.phone": "Mobile",
     "cta.where": "Where",
+    "a11y.skip": "Skip to content",
   },
   uk: {
     "meta.title": "Daria Romanenko Tour — Гід у Мілані та Бергамо",
@@ -474,6 +476,7 @@ const ui = {
     "cta.button": "Напишіть мені",
     "cta.phone": "Телефон",
     "cta.where": "Де",
+    "a11y.skip": "Перейти до змісту",
   },
 } as const;
 
