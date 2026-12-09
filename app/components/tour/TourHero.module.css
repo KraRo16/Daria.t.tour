@@ -12,6 +12,30 @@
     overflow: hidden;
 }
 
+/* свет на весь hero: мягко затухает, границ не видно */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle 520px at var(--gx, 50%) var(--gy, 30%),
+            rgba(255, 196, 70, 0.26),
+            rgba(255, 196, 70, 0.1) 45%,
+            transparent 75%);
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.dim::before {
+    opacity: 1;
+}
+
+.copy {
+    position: relative;
+    z-index: 1;
+}
+
 .hero :global(.eyebrow) {
     color: #f4b315;
 }
@@ -74,20 +98,7 @@
     container-type: inline-size;
     aspect-ratio: 700 / 470;
     width: 100%;
-}
-
-.garland::before {
-    content: "";
-    position: absolute;
-    inset: -25% -10%;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 20%), rgba(255, 196, 70, 0.3), transparent 42%);
-    opacity: 0;
-    transition: opacity 0.6s;
-    pointer-events: none;
-}
-
-.dim::before {
-    opacity: 1;
+    z-index: 1;
 }
 
 .wire {

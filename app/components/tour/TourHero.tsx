@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import { tours } from "~/data/tours";
 import { getT, type Lang } from "~/i18n/ui";
 import s from "./TourHero.module.css";
@@ -28,16 +28,17 @@ function shuffled(n: number) {
   return a;
 }
 
-function Bulb({ t, on, hot }: { t: number; on: boolean; hot: boolean }) {
+function Bulb({ t, on, hot, innerRef }: { t: number; on: boolean; hot: boolean; innerRef: Ref<HTMLSpanElement> }) {
   return (
     <span
+      ref={innerRef}
       className={`${s.bulb} ${on ? s.on : ""} ${hot ? s.hot : ""}`}
       style={{ left: `${t * 100}%`, top: `${(wireY(t) / H) * 100}%` }}
     >
-      <svg viewBox="0 0 40 64" aria-hidden="true">
-        <rect x="15" y="1" width="10" height="14" rx="2" fill="#4b3a22" />
-        <path d="M15 6h10M15 9h10" stroke="#2c2112" />
-        <path className={s.glass} d="M16 14C16 20 6 24 6 36C6 48 16 52 20 62C24 52 34 48 34 36C34 24 24 20 24 14Z" />
+      <svg viewBox="0 0 40 56" aria-hidden="true">
+        <rect x="14" y="1" width="12" height="12" rx="2" fill="#4b3a22" />
+        <path d="M14 5h12M14 9h12" stroke="#2c2112" />
+        <path className={s.glass} d="M16 12H24V19A17 17 0 1 1 16 19Z" />
       </svg>
     </span>
   );
@@ -46,7 +47,21 @@ function Bulb({ t, on, hot }: { t: number; on: boolean; hot: boolean }) {
 export function TourHero({ lang }: { lang: Lang }) {
   const t = getT(lang);
   const [lit, setLit] = useState<boolean[]>(() => BULBS.map(() => false));
-  const [hot, setHot] = useState<number | null>(null); // индекс полароида под курсором
+    const [hot, setHot] = useState<number | null>(null); // индекс полароида под курсором
+    const [glowPos, setGlowPos] = useState({ x: 0, y: 0 }); // где светится, в пикселях внутри hero
+    const heroRef = useRef<HTMLElement>(null);
+    const bulbRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+    // при наведении: считаем положение горящей лампочки внутри hero и зажигаем её
+    const lightUp = (i: number) => {
+      const bulb = bulbRefs.current[BULBS.findIndex((b) => b.pol === i)];
+      if (heroRef.current && bulb) {
+        const h = heroRef.current.getBoundingClientRect();
+        const b = bulb.getBoundingClientRect();
+        setGlowPos({ x: b.left + b.width / 2 - h.left, y: b.top + b.height * 0.65 - h.top });
+      }
+      setHot(i);
+    };
 
   // Включение лампочек по очереди в случайном порядке, с коротким «морганием»
   useEffect(() => {
@@ -65,18 +80,14 @@ export function TourHero({ lang }: { lang: Lang }) {
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, []);
 
-  // Положение «света» вокруг горящей лампочки (в процентах псевдоэлемента гирлянды)
-  const hb = hot === null ? undefined : BULBS.find((b) => b.pol === hot);
-  const glow = hb
-    ? ({
-        "--gx": `${(hb.t * 100 + 10) / 1.2}%`,
-        "--gy": `${((wireY(hb.t) / H) * 100 + 25) / 1.5}%`,
-      } as CSSProperties)
-    : undefined;
 
   return (
-    <section className={s.hero}>
-      <div>
+    <section
+      ref={heroRef}
+      className={`${s.hero} ${hot !== null ? s.dim : ""}`}
+      style={{ "--gx": `${glowPos.x}px`, "--gy": `${glowPos.y}px` } as CSSProperties}
+    >
+      <div className={s.copy}>
         <div className="eyebrow">{t("nav.tours")}</div>
         <h1 className={s.title}>
           {t("tourpage.h1a")} <em>{t("tourpage.h1b")}</em>
@@ -90,7 +101,7 @@ export function TourHero({ lang }: { lang: Lang }) {
         </a>
       </div>
 
-      <div className={`${s.garland} ${hot !== null ? s.dim : ""}`} style={glow} aria-hidden="true">
+      <div className={s.garland} aria-hidden="true">
         <svg className={s.wire} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
           <defs>
             <radialGradient id="bulb-glow" cx=".4" cy=".35" r=".7">
@@ -103,7 +114,15 @@ export function TourHero({ lang }: { lang: Lang }) {
         </svg>
 
         {BULBS.map((b, i) => (
-          <Bulb key={i} t={b.t} on={lit[i]} hot={hot !== null && b.pol === hot} />
+          <Bulb
+            key={i}
+            t={b.t}
+            on={lit[i]}
+            hot={hot !== null && b.pol === hot}
+            innerRef={(el) => {
+              bulbRefs.current[i] = el;
+            }}
+          />
         ))}
 
         {POLAROIDS.map((p, i) => {
@@ -123,7 +142,7 @@ export function TourHero({ lang }: { lang: Lang }) {
               key={p.id}
               className={`${s.pol} ${hot === i ? s.hv : ""}`}
               style={style}
-              onMouseEnter={() => setHot(i)}
+              onMouseEnter={() => lightUp(i)}
               onMouseLeave={() => setHot(null)}
             >
               <span className={s.cl} />

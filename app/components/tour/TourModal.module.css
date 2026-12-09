@@ -108,7 +108,8 @@
 .extras {
     margin: 14px 0 4px;
     padding: 12px 16px;
-    background: var(--soft);
+    background: var(--extras-bg);
+    color: var(--extras-ink);
     box-shadow: inset 0 0 0 1px var(--soft-line);
     border-radius: 14px;
     font-size: 14px;
@@ -118,7 +119,8 @@
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--mut);
+    color: var(--extras-ink);
+    opacity: 0.75;
     margin-bottom: 6px;
 }
 

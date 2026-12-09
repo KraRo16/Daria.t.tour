@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LombardyMap } from "./LombardyMap";
-import { TourModal } from "~/components/tours/TourModal";
+import { TourModal } from "~/components/tour/TourModal";
 import { ItalyLocator } from "./ItalyLocator";
 import { toursByCity, type City, type Tour } from "~/data/tours";
 import { getT, type Lang } from "~/i18n/ui";

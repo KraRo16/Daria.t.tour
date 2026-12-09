@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
-import { CONTACT, LANGUAGES_OFFERED } from "~/data/site";
-import { durationLabel, moneyPerPerson, priceLabel, stopLabel, type Tour } from "~/data/tours";
+import { Link } from "react-router";
+import { LANGUAGES_OFFERED } from "~/data/site";
+import { durationLabel, moneyPerPerson, stopLabel, type Tour } from "~/data/tours";
 import { getT, type Lang } from "~/i18n/ui";
 import s from "./TourModal.module.css";
 
@@ -57,20 +58,8 @@ export function TourModal({ tour, lang, onClose }: Props) {
                 {durationLabel(tour.duration, lang)}
                 {tour.duration.note && ` (${tour.duration.note[lang]})`}
               </dd>
-              <dt>{t("tour.meet")}</dt>
-              <dd>{tour.meetingPoint}</dd>
               <dt>{t("tour.langs")}</dt>
               <dd>{LANGUAGES_OFFERED}</dd>
-              {tour.maxGroup && (
-                <>
-                  <dt>{t("tour.group")}</dt>
-                  <dd>
-                    {t("tour.upto")} {tour.maxGroup} {t("tour.people")}
-                  </dd>
-                </>
-              )}
-              <dt>{t("tour.price")}</dt>
-              <dd>{priceLabel(tour.price)}</dd>
             </dl>
 
             <div className={s.extras}>
@@ -90,9 +79,9 @@ export function TourModal({ tour, lang, onClose }: Props) {
               </ul>
             </div>
 
-            <a className="btn" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(tour.name)}`}>
-              {t("tour.request")}
-            </a>
+            <Link className="btn" to={`/${lang}/tour`}>
+              {t("tour.details")}
+            </Link>
           </div>
         </>
       )}

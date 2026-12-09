@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router";
 import { languages, getT, type Lang } from "~/i18n/ui";
+import { saveLang } from "~/i18n/detect";
 import logo from "~/assets/logo.png";
 import s from "./Nav.module.css";
 
@@ -31,6 +32,7 @@ export function Nav({ lang }: { lang: Lang }) {
           <Link
             key={l}
             to={`/${l}${rest}`}
+            onClick={() => saveLang(l)}
             reloadDocument
             hrefLang={l}
             aria-current={l === lang ? "true" : undefined}

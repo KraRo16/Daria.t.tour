@@ -31,7 +31,7 @@ export function pageMeta({ lang, path, title, description }: Page): MetaDescript
       ...(Object.keys(languages) as Lang[]).map(
         (l): MetaDescriptor => ({ tagName: "link", rel: "alternate", hrefLang: l, href: url(l) }),
       ),
-      { tagName: "link", rel: "alternate", hrefLang: "x-default", href: url("it") },
+      { tagName: "link", rel: "alternate", hrefLang: "x-default", href: url("en") },
     );
   }
   return tags;

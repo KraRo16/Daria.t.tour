@@ -85,6 +85,7 @@
 .stop {
     position: absolute;
     top: 8px;
+    padding: 0;
     width: 16px;
     height: 16px;
     margin-left: -8px;

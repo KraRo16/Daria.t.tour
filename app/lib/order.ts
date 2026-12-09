@@ -33,7 +33,7 @@ function buildMessage(p: OrderPayload) {
     p.day ? "Giornata richiesta:" : "Tour richiesto:",
     ...lines,
     "",
-    `Totale: €${p.plan.price} (prezzi di esempio)`,
+    `Totale: €${p.plan.price}`,
     ...(p.day && p.plan.items.length > 1 ? [`Durata totale con spostamenti: ${hoursLabel(p.plan.hours, "it")}`] : []),
   ].join("\n");
 }

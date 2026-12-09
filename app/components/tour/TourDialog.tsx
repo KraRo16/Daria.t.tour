@@ -1,6 +1,16 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LANGUAGES_OFFERED } from "~/data/site";
-import { getVariant, hoursLabel, maxPeople, MIN_PEOPLE, moneyPerPerson, priceFor, type Tour } from "~/data/tours";
+import {
+  getVariant,
+  hoursLabel,
+  maxPeople,
+  MIN_PEOPLE,
+  moneyPerPerson,
+  priceFor,
+  pricingLines,
+  type Tour,
+} from "~/data/tours";
+import { rich } from "~/lib/rich";
 import { getT, type Lang } from "~/i18n/ui";
 import { useDay } from "~/state/day";
 import { GroupPicker } from "./GroupPicker";
@@ -62,7 +72,7 @@ function DialogBody({ tour, lang, onClose, onOrder }: Omit<Props, "tour"> & { to
         <div className="eyebrow">{t(`city.${tour.city}` as const)}</div>
         <h3 className={s.title}>{tour.name}</h3>
         <p className={s.text}>{tour.subtitle[lang]}</p>
-        <p className={s.text}>{tour.description[lang]}</p>
+        <Details key={variant.id} text={variant.details[lang]} lang={lang} />
 
         {tour.variants.length > 1 && (
           <>
@@ -99,6 +109,11 @@ function DialogBody({ tour, lang, onClose, onOrder }: Omit<Props, "tour"> & { to
           max={maxPeople(tour)}
           onChange={(n) => setPeople(tour, n)}
         />
+        <ul className={s.rules}>
+          {pricingLines(tour, variant, lang).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
 
         <div className={s.extras}>
           <div className={s.label}>{t("tour.extrasTitle")}</div>
@@ -121,7 +136,7 @@ function DialogBody({ tour, lang, onClose, onOrder }: Omit<Props, "tour"> & { to
           <div className={s.price}>
             <b key={price}>€{price}</b>
             <small>
-              {moneyPerPerson(price / cfg.people, lang)} {t("extra.perPerson")} · {t("dlg.sample")}
+              {moneyPerPerson(price / cfg.people, lang)} {t("extra.perPerson")}
             </small>
           </div>
           <button type="button" className={`btn ${s.primary}`} onClick={() => onOrder?.(tour)}>
@@ -133,5 +148,19 @@ function DialogBody({ tour, lang, onClose, onOrder }: Omit<Props, "tour"> & { to
         </div>
       </div>
     </>
+  );
+}
+
+function Details({ text, lang }: { text: string; lang: Lang }) {
+  const t = getT(lang);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={s.details}>
+      <p className={`${s.text} ${open ? "" : s.clamp}`}>{rich(text)}</p>
+      <button type="button" className={s.more} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        {open ? t("dlg.readLess") : t("dlg.readMore")}
+      </button>
+    </div>
   );
 }

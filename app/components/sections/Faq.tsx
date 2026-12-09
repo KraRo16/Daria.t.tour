@@ -2,7 +2,7 @@ import { getT, type Lang } from "~/i18n/ui";
 import { useReveal } from "~/hooks/useReveal";
 import s from "./Faq.module.css";
 
-const ITEMS = [1, 2, 3, 4] as const;
+const ITEMS = [1, 2, 3, 4, 5] as const;
 
 export function Faq({ lang }: { lang: Lang }) {
   const t = getT(lang);
