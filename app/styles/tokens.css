@@ -14,6 +14,7 @@
     --ac-text: #b45309;
     --extras-bg: var(--soft);
     --extras-ink: var(--ink);
+    --extras-weight: 400;
     --map-land: var(--card);
     --map-neighbor: var(--bg2);
     --map-mini: var(--bg2);
@@ -40,7 +41,8 @@
         --soft-line: rgba(255, 243, 214, 0.2);
         --raised: #43341f;
         --ac-text: #d97706;
-        --extras-bg: rgba(244, 179, 21, 0.6);
-        --extras-ink: #1d140c;
+        --extras-bg: linear-gradient(135deg, #ffd24d, #f4b315 55%, #e68a0a);
+        --extras-ink: #2b2118;
+        --extras-weight: 900;
     }
 }
