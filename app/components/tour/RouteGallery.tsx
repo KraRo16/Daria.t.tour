@@ -68,6 +68,16 @@ export function RouteGallery({ tour, variant, lang }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   }, [g.cur]);
 
+  // подгружаем следующие фото заранее, чтобы смена остановки не мигала
+  useEffect(() => {
+    const imgs = variant.stopImages;
+    if (!imgs) return;
+    for (const k of [1, 2]) {
+      const url = imgs[(g.cur + k) % n];
+      if (url) new Image().src = url;
+    }
+  }, [g.cur, n, variant]);
+
   const pos = (i: number) => `${n > 1 ? (i / (n - 1)) * 100 : 50}%`;
 
   return (

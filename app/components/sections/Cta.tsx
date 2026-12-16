@@ -1,6 +1,7 @@
 import { CONTACT } from "~/data/site";
 import { getT, type Lang } from "~/i18n/ui";
 import { useReveal } from "~/hooks/useReveal";
+import { SocialLinks } from "~/components/layout/SocialLinks";
 import s from "./Cta.module.css";
 
 export function Cta({ lang }: { lang: Lang }) {
@@ -34,6 +35,8 @@ export function Cta({ lang }: { lang: Lang }) {
             Milano · Bergamo
           </div>
         </div>
+
+        <SocialLinks lang={lang} />
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 // ЗАГЛУШКИ: заменить реальными контактами Дарьи
 export const CONTACT = {
-  email: "hello@reallygreatsite.com",
-  phone: "0123 456 7890",
+  email: "daria.r.tour@gmail.com",
+  phone: "+39 3454395715",
+  instagram: "daria.r.tour",
 };
 
 export const LANGUAGES_OFFERED = "Italiano · English · Українська";

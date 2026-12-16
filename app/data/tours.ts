@@ -71,6 +71,33 @@ export interface Tour extends TourSource {
 
 const caseTorri: Stop = { it: "Case-torri", en: "Tower-houses", uk: "Будинки-вежі" };
 
+const stopPhotos = import.meta.glob<string>("../assets/stops/*.jpg", { eager: true, import: "default" });
+
+function photos(tourId: string, names: string[]): (string | undefined)[] {
+  return names.map((n) => {
+    const url = stopPhotos[`../assets/stops/${tourId}-${n}.jpg`];
+    if (!url && import.meta.env.DEV) console.warn(`[tours] нет фото остановки: ${tourId}-${n}.jpg`);
+    return url;
+  });
+}
+
+const cittaAltaStops: Stop[] = [
+  "Piazza Mercato delle Scarpe",
+  "Rocca",
+  caseTorri,
+  "Piazza Vecchia",
+  "Cappella Colleoni",
+  "Basilica di Santa Maria Maggiore",
+];
+const cittaAltaPhotos = photos("citta-alta", [
+  "piazza-mercato-delle-scarpe",
+  "rocca",
+  "case-torri",
+  "piazza-vecchia",
+  "cappella-colleoni",
+  "santa-maria-maggiore",
+]);
+
 const source: TourSource[] = [
   {
     id: "citta-alta",
@@ -109,14 +136,8 @@ const source: TourSource[] = [
           en: "Breathe in the medieval atmosphere of **Città Alta**! We meet in **Piazza Mercato delle Scarpe**, the gateway to a world of stone and history, and climb up to the **Rocca**, where the breathtaking view will give you your best photos! From there we wander among the **tower-houses** that evoke medieval Bergamo, continuing past the **old wash-house** and the street running parallel to the **Corsarola**, until we suddenly find ourselves on the splendid **Piazza Vecchia**. And just when you think you’ve already seen the best, here is **Piazza Duomo**, where the **Basilica of Santa Maria Maggiore** and the **Colleoni Chapel** await you for an unforgettable finale. An hour and a half that will make you look at Bergamo with new eyes: come and discover it with me!",
           uk: "Відчуйте середньовічну атмосферу **Città Alta**! Ми зустрічаємося на **Piazza Mercato delle Scarpe** — біля воріт у світ каменю та історії — і піднімаємося до **Рокки**, де захопливий краєвид подарує вам найкращі кадри! Звідти ми заглиблюємося серед **будинків-веж**, що нагадують середньовічний Бергамо, і йдемо повз **стародавню громадську пральню** та вулицю, паралельну до **Корсароли**, аж поки раптом не опиняємося на чудовій **Piazza Vecchia**. І коли ви думаєте, що вже бачили найкраще, перед вами **Piazza Duomo**, де на вас чекають **базиліка Санта-Марія-Маджоре** та **капела Коллеоні** — незабутній фінал. Півтори години, що змусять вас поглянути на Бергамо новими очима: приходьте відкривати його разом зі мною!",
         },
-        stops: [
-          "Piazza Mercato delle Scarpe",
-          "Rocca",
-          caseTorri,
-          { it: "Antico lavatoio", en: "Old wash-house", uk: "Стародавня пральня" },
-          "Piazza Vecchia",
-          "Piazza Duomo",
-        ],
+        stops: cittaAltaStops,
+        stopImages: cittaAltaPhotos,
         extras: { ticket: "museumChurches", audioguide: 2.5 },
       },
       {
@@ -129,15 +150,8 @@ const source: TourSource[] = [
           en: "Have two hours and want to discover something more? We start from **Piazza Mercato delle Scarpe**, take in the panorama of the Rocca and walk among the **tower-houses** to **Piazza Vecchia** and the magnificent **Colleoni Chapel**. Then comes the most exciting moment: we step through the doors of the **Basilica of Santa Maria Maggiore** and enter a treasure chest of Baroque art. Here I’ll guide you to the inlaid wooden panels of the choir, where the genius of **Lorenzo Lotto** takes shape in wood thanks to the mastery of **Giovan Francesco Capoferri**. We close with a tribute to **Gaetano Donizetti**, before the tomb of the great Bergamo-born composer. Two hours of wonder, to be lived together: I’m waiting for you in Città Alta!",
           uk: "Маєте дві години й хочете відкрити більше? Починаємо з **Piazza Mercato delle Scarpe**, підкорюємо панораму Рокки й крокуємо між **будинками-вежами** до **Piazza Vecchia** та чудової **капели Коллеоні**. Потім настає найзахопливіший момент: ми переступаємо поріг **базиліки Санта-Марія-Маджоре** й потрапляємо до скарбниці бароко. Тут я проведу вас до інтарсій хору, де геній **Лоренцо Лотто** оживає в дереві завдяки майстерності **Джован Франческо Капоферрі**. Завершуємо вшануванням **Гаетано Доніцетті** біля гробниці великого композитора з Бергамо. Дві години див, які варто пережити разом: чекаю на вас у Città Alta!",
         },
-        stops: [
-          "Piazza Mercato delle Scarpe",
-          "Rocca",
-          caseTorri,
-          "Piazza Vecchia",
-          "Cappella Colleoni",
-          "Basilica di Santa Maria Maggiore",
-          { it: "Tomba di Donizetti", en: "Donizetti’s tomb", uk: "Гробниця Доніцетті" },
-        ],
+        stops: cittaAltaStops,
+        stopImages: cittaAltaPhotos,
         extras: { ticket: "museumChurches", audioguide: 2.5 },
       },
     ],
@@ -173,7 +187,28 @@ const source: TourSource[] = [
           en: "Discover how painting evolved across the centuries! In an hour and a half we travel through painting **from the Gothic of the 14th century to the 19th century**, with the Romanticism of **Francesco Hayez** and the season leading to the Divisionism of **Pellizza da Volpedo**. The visit lights up already on the stairs, where *Conversazioni Sacre* by the Californian duo **Fallen Fruit** wraps you in an explosion of images inspired by the museum’s collections and the city. Then we enter the heart of the **Renaissance**, between the delicate intimacy of the *Madonna and Child* by **Andrea Mantegna** and the humanity of the Madonnas by **Giovanni Bellini**. And here is the breathtaking moment: the *Saint Sebastian* by **Raphael**, with his dreamy gaze. **Sandro Botticelli** presents the charm of the *Portrait of Giuliano de’ Medici*, while **Lorenzo Lotto** wins us over with the *Portrait of Lucina Brembati*. Ninety minutes, centuries of beauty: come and discover with me the stories behind the masterpieces!",
           uk: "Відкриваємо, як упродовж століть розвивався живопис! За півтори години ми пройдемо шлях **від готики XIV століття до XIX століття**: з романтизмом **Франческо Айєса** та епохою, що веде до дивізіонізму **Пелліци да Вольпедо**. Візит «спалахує» вже на сходах, де *Conversazioni Sacre* каліфорнійського дуету **Fallen Fruit** огортає вас вибухом образів, натхненних колекціями музею й містом. Потім ми входимо в серце **Ренесансу**: між ніжною інтимністю *Мадонни з Немовлям* **Андреа Мантеньї** та людяністю мадонн **Джованні Белліні**. І ось момент, що перехоплює подих: *Святий Себастьян* **Рафаеля** з його мрійливим поглядом. **Сандро Боттічеллі** відкриває принадність *Портрета Джуліано Медічі*, а **Лоренцо Лотто** підкорює нас *Портретом Лучини Брембаті*. Дев’яносто хвилин, століття краси: приходьте разом зі мною відкривати історії за шедеврами!",
         },
-        stops: ["Fallen Fruit", "Mantegna", "Bellini", "Raffaello", "Botticelli", "Lotto"],
+        stops: [
+          "Fallen Fruit",
+          "Mantegna",
+          "Bellini",
+          "Raffaello",
+          "Botticelli",
+          "Lotto",
+          "Hayez",
+          "Pellizza da Volpedo",
+          "Previati",
+        ],
+        stopImages: photos("accademia-carrara", [
+          "fallen-fruit",
+          "mantegna",
+          "bellini",
+          "raffaello",
+          "botticelli",
+          "lotto",
+          "hayez",
+          "pellizza-da-volpedo",
+          "previati",
+        ]),
         extras: { ticket: "museum", audioguide: 1 },
       },
     ],

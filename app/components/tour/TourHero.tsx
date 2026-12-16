@@ -16,8 +16,8 @@ const POLAROIDS = [
   { id: "palazzo-citterio", t: 0.85 },
 ];
 
-// Лампочки: по одной над каждым полароидом + по одной у начала и конца провода
-const BULBS = [{ t: 0.035, pol: -1 }, ...POLAROIDS.map((p, i) => ({ t: p.t + 0.055, pol: i })), { t: 0.965, pol: -1 }];
+// Лампочки: по одной над каждым полароидом + однa у начала
+const BULBS = [{ t: 0.035, pol: -1 }, ...POLAROIDS.map((p, i) => ({ t: p.t + 0.055, pol: i }))];
 
 function shuffled(n: number) {
   const a = Array.from({ length: n }, (_, i) => i);
