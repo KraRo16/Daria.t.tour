@@ -98,6 +98,23 @@ const cittaAltaPhotos = photos("citta-alta", [
   "santa-maria-maggiore",
 ]);
 
+const centroStoricoStops: Stop[] = [
+  "Castello Sforzesco",
+  "Via Dante",
+  "Piazza dei Mercanti",
+  "Duomo",
+  "Galleria Vittorio Emanuele II",
+  "Piazza della Scala",
+];
+const centroStoricoPhotos = photos("centro-storico", [
+  "castello-sforzesco",
+  "via-dante",
+  "piazza-dei-mercanti",
+  "duomo",
+  "galleria-vittorio-emanuele-ii",
+  "piazza-della-scala",
+]);
+
 const source: TourSource[] = [
   {
     id: "citta-alta",
@@ -245,15 +262,23 @@ const source: TourSource[] = [
           uk: "Чи траплялося вам зупинитися перед твором і подумати: «Так, але що це означає?» У GAMeC ми починаємо саме звідси. Я супроводжую вас простими словами й допомагаю придивлятися, щоб **авангарди** та **сучасне мистецтво** стали територією, яку цікаво досліджувати. Ми пройдемо від **футуризму** **Джакомо Балли** до **абстракціонізму** **Василя Кандінського**, від **метафізики** **Джорджо де Кіріко** до тихих пошуків **Джорджо Моранді**, аж до скульптури **Джакомо Манцу**. Потім ми наблизимося до сучасності з **Андреа Мастровіто** та **Берлінде де Брюкере**, залишаючи місце для запитань, вражень і навіть сумнівів. Ми також пройдемо поточними тимчасовими виставками. Не треба бути експертом: я проведу вас!",
         },
         stops: [
-          "Balla",
           "Kandinsky",
           "De Chirico",
           "Morandi",
-          "Manzù",
+          "Saraceno",
           "Mastrovito",
           "De Bruyckere",
           { it: "Mostre temporanee", en: "Temporary exhibitions", uk: "Тимчасові виставки" },
         ],
+        stopImages: photos("gamec", [
+          "kandinsky",
+          "de-chirico",
+          "morandi",
+          "saraceno",
+          "mastrovito",
+          "de-bruyckere",
+          "mostre-temporanee",
+        ]),
         extras: { ticket: "museum" },
       },
     ],
@@ -291,14 +316,8 @@ const source: TourSource[] = [
           en: "Discover the beating heart of Milan! We start in front of the **Sforza Castle**, imposing symbol of the Milanese ruling dynasty, and walk the elegant **Via Dante**, a 19th-century promenade leading us towards the centre. In **Piazza Mercanti**, a secluded corner, the **Palazzo della Ragione**, begun in 1228, takes us back to medieval Milan. A few more steps and the space opens onto **Piazza Duomo**, a grand artistic stage. Here we admire the **Duomo** from the outside, a Gothic masterpiece begun in 1386, with its spectacle of spires and statues. Beside it, the majestic entrance arch of the **Galleria Vittorio Emanuele II** welcomes us, the 19th-century drawing room designed by Giuseppe Mengoni. Our route culminates in **Piazza della Scala**, between the monument to **Leonardo da Vinci** and **La Scala**, one of the most famous opera houses in the world! Between unforgettable photos and curiosities, this tour will leave you with a precious memory.",
           uk: "Відкриваємо серце Мілана, що б’ється! Починаємо перед **замком Сфорцеско** — величним символом міланської правлячої династії — і йдемо елегантною **Via Dante**, прогулянковою вулицею ХІХ століття, що веде нас до центру. На **Piazza Mercanti**, у затишному куточку, **Palazzo della Ragione**, закладений 1228 року, повертає нас у середньовічний Мілан. Ще кілька кроків — і простір відкривається на **Piazza Duomo**, грандіозну мистецьку сцену. Тут ми оглядаємо **Дуомо** ззовні — готичний шедевр, початий 1386 року, з його видовищем шпилів і статуй. Поруч нас зустрічає величний вхідний арковий портал **Galleria Vittorio Emanuele II** — «вітальня» міста ХІХ століття, спроєктована Джузеппе Менгоні. Наш маршрут сягає кульмінації на **Piazza della Scala**, між пам’ятником **Леонардо да Вінчі** та **La Scala** — одним із найвідоміших оперних театрів світу! Між незабутніми знімками й цікавинками ця екскурсія залишить вам цінну згадку.",
         },
-        stops: [
-          "Castello Sforzesco",
-          "Via Dante",
-          "Piazza Mercanti",
-          "Piazza Duomo",
-          "Galleria Vittorio Emanuele II",
-          "Piazza della Scala",
-        ],
+        stops: centroStoricoStops,
+        stopImages: centroStoricoPhotos,
         extras: { audioguide: 2.5 },
       },
       {
@@ -311,14 +330,8 @@ const source: TourSource[] = [
           en: "Have three hours and want to discover something more? This is the tour for you. We cross the centre from the **Sforza Castle**, passing through **Via Dante** and **Piazza Mercanti**, up to the most exciting moment: **we step through the doors of the Duomo** and enter a treasure chest of stone and light. Here I guide you among five naves and monumental pillars, your gaze rising to the vaults, while the **great stained-glass windows** turn stories into colour. Then we lower our eyes to the designs of the marble floor and stop before the surprising sculpture by **Marco d’Agrate**. We move on towards the presbytery and the apse, where art and devotion meet in the story of the **Holy Nail**. Leaving the cathedral, the walk continues through the places of Milanese elegance, from the **Galleria Vittorio Emanuele II** to **Piazza della Scala**. An exciting journey among Gothic and 19th-century wonders, a more complete way to discover the heart of Milan!",
           uk: "Маєте три години й хочете відкрити більше? Це екскурсія для вас. Ми долаємо центр від **замку Сфорцеско** через **Via Dante** та **Piazza Mercanti** до найзахопливішого моменту: **переступаємо поріг Дуомо** й потрапляємо до скарбниці з каменю та світла. Тут я проведу вас поміж п’ятьма нефами та монументальними колонами, поки погляд здіймається до склепінь, а **великі вітражі** перетворюють історії на колір. Потім ми опускаємо очі на малюнки мармурової підлоги й зупиняємося перед дивовижною скульптурою **Марко д’Аграте**. Рухаємося до пресвітерію та апсиди, де мистецтво й побожність зустрічаються в оповіді про **Священний цвях**. Вийшовши з собору, прогулянка триває місцями міланської елегантності — від **Galleria Vittorio Emanuele II** до **Piazza della Scala**. Захоплива подорож поміж готичними дивами й дивами ХІХ століття — повніший спосіб відкрити серце Мілана!",
         },
-        stops: [
-          "Castello Sforzesco",
-          "Via Dante",
-          "Piazza Mercanti",
-          "Duomo",
-          "Galleria Vittorio Emanuele II",
-          "Piazza della Scala",
-        ],
+        stops: centroStoricoStops,
+        stopImages: centroStoricoPhotos,
         extras: { ticket: "duomo", audioguide: 2.5 },
       },
     ],
