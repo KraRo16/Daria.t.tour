@@ -4,6 +4,7 @@ import { useCountUp } from "~/hooks/useCountUp";
 import daria from "~/assets/daria.jpg";
 import s from "./About.module.css";
 import { cities, tours } from "~/data/tours";
+import { Link } from "react-router";
 
 function Stat({ n, label }: { n: number; label: string }) {
   const { ref, value } = useCountUp(n);
@@ -39,9 +40,10 @@ export function About({ lang }: { lang: Lang }) {
         </h2>
         <p className={s.text}>{t("about.p1")}</p>
         <p className={s.text}>{t("about.p2")}</p>
-        <a className="btn" href="#mappa">
+        <Link className="btn" to={`/${lang}/tour`}>
           {t("about.cta")}
-        </a>
+        </Link>
+        {/* <a className="btn" href="/uk/tour"></a> */}
 
         <div className={s.stats}>
           <Stat n={cities.length} label={t("stats.cities")} />

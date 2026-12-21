@@ -62,7 +62,7 @@ const ui = {
     "tourpage.h1a": "Accendi il tuo interesse per",
     "tourpage.h1b": "l'arte",
     "tourpage.sub":
-      "L'arte non si guarda da lontano: si sente da vicino. In ogni tour, tra le strade di Bergamo e Milano e davanti alle opere che sembrano difficili, te la racconto con parole semplici e chiare, così te la porti a casa nella memoria.",
+      "La bellezza non si guarda da lontano: la si sente da vicino. In ogni tour, tra le strade di Bergamo o Milano e davanti alle opere che sembrano difficili, ti racconto l'arte con parole semplici e chiare, così te la porti a casa nella memoria.",
     "tourpage.hint": "Passa sopra le foto e scegli il tour qui sotto",
     "tourpage.cta": "Vedi tutti i tour",
     "tour.details": "Dettagli",
@@ -221,7 +221,7 @@ const ui = {
     "tourpage.h1a": "Spark your interest in",
     "tourpage.h1b": "art",
     "tourpage.sub":
-      "You don't look at art from a distance — you feel it up close. On every tour, through the streets of Bergamo and Milan and in front of works that seem hard to understand, I'll tell you about it in simple, clear words, so you can take it home with you in your memory.",
+      "You don't look at beauty from a distance — you feel it up close. On every tour, through the streets of Bergamo or Milan and in front of works that seem hard to understand, I tell you about art in simple, clear words, so you can take it home with you in your memory.",
     "tourpage.hint": "Hover over the photos and pick your tour below",
     "tourpage.cta": "See all tours",
     "tour.details": "Details",
@@ -380,7 +380,7 @@ const ui = {
     "tourpage.h1a": "Запаліть у собі інтерес до",
     "tourpage.h1b": "мистецтва",
     "tourpage.sub":
-      "Ви не дивитеся на мистецтво здалеку — Ви відчуваєте його зблизька. На кожній екскурсії, гуляючи вулицями Бергамо й Мілана та стоячи перед творами, які здаються складними, я розповідатиму про них простими й зрозумілими словами, щоб Ви забрали їх із собою у пам'яті.",
+      "Красу не розглядають здалеку — її відчувають зблизька. На кожній екскурсії, гуляючи вулицями Бергамо чи Мілана та стоячи перед творами, які здаються складними, я розповідаю Вам про мистецтво простими й зрозумілими словами, щоб Ви змогли забрати його частинку із собою у пам'яті.",
     "tourpage.hint": "Наведіть на фото й оберіть тур нижче",
     "tourpage.cta": "Усі тури",
     "tour.details": "Деталі",
