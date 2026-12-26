@@ -14,5 +14,5 @@ for (const [path, url] of Object.entries(files)) {
 }
 export const guidePhotoUrl = (file: string): string | undefined => byName[file];
 
-export const tourPhotos: GuidePhoto[] = ["tour-1", "tour-2", "tour-3", "tour-4", "tour-5"].map((file) => ({ file }));
-export const exhibitPhotos: GuidePhoto[] = ["mostra-1", "mostra-2", "mostra-3", "mostra-4", "mostra-5"].map((file) => ({ file }));
+export const tourPhotos: GuidePhoto[] = ["tour-1", "tour-2", "tour-3", "tour-4"].map((file) => ({ file }));
+export const exhibitPhotos: GuidePhoto[] = ["mostra-1", "mostra-2", "mostra-3", "mostra-4"].map((file) => ({ file }));
