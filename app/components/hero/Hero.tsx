@@ -16,6 +16,7 @@ export function Hero({ lang }: { lang: Lang }) {
   const [st, setSt] = useState({ active: 0, prev: -1 });
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
   const current = useRef(0);
+  
   const switching = useRef(false);
   const motion = useRef(false);
 
