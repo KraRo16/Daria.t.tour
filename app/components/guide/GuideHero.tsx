@@ -31,7 +31,7 @@ export function GuideHero({ lang }: { lang: Lang }) {
         <div className={s.arch}>
           <img src={daria} alt={t("about.photoAlt")} width={570} height={615} />
         </div>
-        <svg className={s.ring} viewBox="0 0 120 120" aria-hidden="true">
+        {/* <svg className={s.ring} viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="58" fill="#f4b315" />
           <defs>
             <path id={pathId} d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1 -84 0" />
@@ -41,7 +41,7 @@ export function GuideHero({ lang }: { lang: Lang }) {
               {ring}
             </textPath>
           </text>
-        </svg>
+        </svg> */}
       </div>
     </section>
   );
