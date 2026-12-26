@@ -86,3 +86,14 @@
     text-transform: uppercase;
     color: var(--mut);
 }
+
+.more {
+    display: inline-block;
+    vertical-align: top;
+    margin: 18px 0 0 18px;
+    line-height: 54px;
+    font-size: 14px;
+    color: var(--ac-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }

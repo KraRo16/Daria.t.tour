@@ -6,6 +6,7 @@ import s from "./About.module.css";
 import { cities, tours } from "~/data/tours";
 import { Link } from "react-router";
 
+
 function Stat({ n, label }: { n: number; label: string }) {
   const { ref, value } = useCountUp(n);
   return (
@@ -40,9 +41,11 @@ export function About({ lang }: { lang: Lang }) {
         </h2>
         <p className={s.text}>{t("about.p1")}</p>
         <p className={s.text}>{t("about.p2")}</p>
-        <Link className="btn" to={`/${lang}/tour`}>
+        <Link className="btn" to={`/${lang}/tour`}>{t("about.cta")}</Link>
+        <Link className={s.more} to={`/${lang}/about`}>{t("about.more")}</Link>
+        {/* <Link className="btn" to={`/${lang}/tour`}>
           {t("about.cta")}
-        </Link>
+        </Link> */}
         {/* <a className="btn" href="/uk/tour"></a> */}
 
         <div className={s.stats}>

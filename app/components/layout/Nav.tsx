@@ -16,7 +16,9 @@ export function Nav({ lang }: { lang: Lang }) {
       </Link>
       <ul className={s.links}>
         <li>
-          <Link to={`/${lang}#chi`}>{t("nav.about")}</Link>
+          <NavLink to={`/${lang}/about`} className={({ isActive }) => (isActive ? s.cur : undefined)}>
+            {t("nav.about")}
+          </NavLink>
         </li>
         <li>
           <NavLink to={`/${lang}/tour`} className={({ isActive }) => (isActive ? s.cur : undefined)}>

@@ -5,5 +5,6 @@ export default [
   route(":lang", "routes/lang-layout.tsx", [
     index("routes/home.tsx"), // /it, /en, /uk
     route("tour", "routes/tour.tsx"), // /it/tour, /en/tour, /uk/tour
+    route("about", "routes/about.tsx"), // /it/about, /en/about, /uk/about
   ]),
 ] satisfies RouteConfig;
