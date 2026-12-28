@@ -158,7 +158,7 @@ const ui = {
     "faq.a4": "Italiano, inglese e ucraino.",
     "faq.q5": "Cosa succede in caso di maltempo?",
     "faq.a5":
-      "Se il meteo è davvero avverso (pioggia forte, grandine, temporali con fulmini o altre condizioni estreme), il tour viene rinviato. Concordiamo insieme un altro giorno comodo per tutti in una conversazione privata su messenger.",
+      "Se il meteo è davvero avverso (pioggia forte, grandine, temporali con fulmini o altre condizioni estreme), il tour viene rinviato. Concordiamo insieme un altro giorno comodo per tutti in una conversazione privata.",
     "cta.title1": "Pianifichiamo",
     "cta.title2": "la tua visita",
     "cta.button": "Scrivimi",
@@ -336,7 +336,7 @@ const ui = {
     "faq.a4": "Italian, English and Ukrainian.",
     "faq.q5": "What happens in case of bad weather?",
     "faq.a5":
-      "If the weather is truly bad (heavy rain, hail, thunderstorms with lightning or other extreme conditions), the tour is postponed. We’ll agree on another day that suits everyone in a private chat on a messenger app.",
+      "If the weather is truly bad (heavy rain, hail, thunderstorms with lightning or other extreme conditions), the tour is postponed. We’ll agree on another day that suits everyone in a private chat.",
     "cta.title1": "Let’s plan",
     "cta.title2": "your visit",
     "cta.button": "Write to me",
@@ -514,7 +514,7 @@ const ui = {
     "faq.a4": "Італійська, англійська й українська.",
     "faq.q5": "Що буде в разі поганої погоди?",
     "faq.a5":
-      "Якщо погода справді несприятлива (сильний дощ, град, грози з блискавками чи інші екстремальні умови), тур переноситься. Ми домовимося про інший зручний для всіх день у приватній переписці в месенджері.",
+      "Якщо погода справді несприятлива (сильний дощ, град, грози з блискавками чи інші екстремальні умови), тур переноситься. Ми домовимося про інший зручний для всіх день у приватній переписці.",
     "cta.title1": "Сплануймо",
     "cta.title2": "вашу екскурсію",
     "cta.button": "Напишіть мені",
