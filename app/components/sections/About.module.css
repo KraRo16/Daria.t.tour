@@ -21,7 +21,7 @@
     justify-self: center;
     background: linear-gradient(150deg, #ffe58a, #ffc94d 60%, #f59e0b);
     overflow: hidden;
-    border-radius: 200px 200px 12px 12px;
+    border-radius: 14px;
 }
 
 .portrait img {
@@ -44,7 +44,7 @@
     position: absolute;
     inset: 16px;
     border: 1px solid var(--br);
-    border-radius: 190px 190px 4px 4px;
+    border-radius: 6px;
     opacity: 0.4;
 }
 

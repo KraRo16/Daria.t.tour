@@ -205,7 +205,7 @@
 .fr {
     display: block;
     background: #fffdf6;
-    padding: 1.6cqw 1.6cqw 5.6cqw;
+    padding: 1.6cqw 1.6cqw 8cqw;
     box-shadow: 0 1.2cqw 2.6cqw rgba(0, 0, 0, 0.5);
 }
 
@@ -220,11 +220,16 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1.2cqw;
-    font: 600 3.2cqw var(--font-hand);
+    bottom: 0;
+    height: 8cqw;
+    display: grid;
+    place-items: center;
+    padding: 0 1.4cqw;
+    font: 600 max(3.2cqw, 11px) / 0.95 var(--font-hand);
     font-style: normal;
+    text-wrap: balance;
     color: #3b2a14;
-}
+  }
 
 .dim .pol:not(.hv) {
     filter: brightness(0.4) saturate(0.7);

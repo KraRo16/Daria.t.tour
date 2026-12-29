@@ -63,8 +63,46 @@
     border-bottom-color: var(--ac2);
 }
 
-@media (max-width: 760px) {
-    .links {
-        display: none;
-    }
+/* на компьютере контейнер меню «прозрачен» для раскладки: всё как раньше */
+.menu { display: contents; }
+.burger { display: none; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
+.bars, .bars::before, .bars::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 0.3s, background 0.3s;
 }
+.bars { position: relative; }
+.bars::before, .bars::after { content: ""; position: absolute; left: 0; }
+.bars::before { top: -7px; }
+.bars::after { top: 7px; }
+.burgerOpen .bars { background: transparent; }
+.burgerOpen .bars::before { top: 0; transform: rotate(45deg); }
+.burgerOpen .bars::after { top: 0; transform: rotate(-45deg); }
+
+@media (max-width: 760px) {
+  .burger { display: grid; }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    padding: 14px 5vw 24px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 20px 40px rgba(90, 58, 20, 0.15);
+  }
+  .menu.open { display: flex; }
+  .links { flex-direction: column; gap: 0; font-size: 14px; }
+  .links a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .links a.cur { color: var(--ac-text); border-bottom-color: var(--ac2); }
+  .lang { justify-content: flex-start; }
+}
+@media (max-width: 380px) { .logo { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .bars, .bars::before, .bars::after { transition: none; } }

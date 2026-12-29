@@ -159,6 +159,10 @@ const ui = {
     "faq.q5": "Cosa succede in caso di maltempo?",
     "faq.a5":
       "Se il meteo è davvero avverso (pioggia forte, grandine, temporali con fulmini o altre condizioni estreme), il tour viene rinviato. Concordiamo insieme un altro giorno comodo per tutti in una conversazione privata.",
+    "faq.q6": "Posso cambiare la data o l’orario di un tour prenotato?",
+    "faq.a6": "La possibilità di spostare il tour dipende dalla disponibilità nel mio calendario. Cerco sempre di venirti incontro, per rendere la tua vacanza il più comoda possibile.",
+    "faq.q7": "Come posso pagare i tuoi servizi?",
+    "faq.a7": "Puoi pagare in contanti o con carta di credito all’incontro, oppure in anticipo con bonifico bancario o tramite PayPal.",
     "cta.title1": "Pianifichiamo",
     "cta.title2": "la tua visita",
     "cta.button": "Scrivimi",
@@ -337,6 +341,10 @@ const ui = {
     "faq.q5": "What happens in case of bad weather?",
     "faq.a5":
       "If the weather is truly bad (heavy rain, hail, thunderstorms with lightning or other extreme conditions), the tour is postponed. We’ll agree on another day that suits everyone in a private chat.",
+    "faq.q6": "Can I change the date or time of a booked tour?",
+    "faq.a6": "Whether a tour can be rescheduled depends on my availability. I always try to accommodate you, to make your holiday as comfortable as possible.",
+    "faq.q7": "How can I pay for your services?",
+    "faq.a7": "You can pay in cash or by credit card when we meet, or in advance by bank transfer or via PayPal.",
     "cta.title1": "Let’s plan",
     "cta.title2": "your visit",
     "cta.button": "Write to me",
@@ -515,6 +523,10 @@ const ui = {
     "faq.q5": "Що буде в разі поганої погоди?",
     "faq.a5":
       "Якщо погода справді несприятлива (сильний дощ, град, грози з блискавками чи інші екстремальні умови), тур переноситься. Ми домовимося про інший зручний для всіх день у приватній переписці.",
+    "faq.q6": "Чи можна змінити дату/час замовленої екскурсії?",
+    "faq.a6": "Можливість перенесення екскурсії залежить від вільного часу в моєму розкладі. Я завжди намагаюсь йти назустріч, щоб зробити ваш відпочинок якомога комфортнішим.",
+    "faq.q7": "Як можна оплатити мої послуги?",
+    "faq.a7": "Послуги можна оплатити готівкою або кредитною карткою при зустрічі, а також попереднім переказом на банківський рахунок або через PayPal.",
     "cta.title1": "Сплануймо",
     "cta.title2": "вашу екскурсію",
     "cta.button": "Напишіть мені",
