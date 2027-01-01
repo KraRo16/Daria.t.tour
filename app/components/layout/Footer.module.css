@@ -8,3 +8,5 @@
     gap: 10px;
     font-size: 13px;
 }
+
+.footer a:hover { text-decoration: underline; }

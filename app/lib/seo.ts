@@ -6,7 +6,7 @@ const LOCALE: Record<Lang, string> = { it: "it_IT", en: "en_GB", uk: "uk_UA" };
 
 interface Page {
   lang: Lang;
-  path: "" | "/tour" | "/about";
+  path: "" | "/tour" | "/about" | "/privacy";
   title: string;
   description: string;
 }

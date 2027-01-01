@@ -7,3 +7,11 @@ export const CONTACT = {
 
 export const LANGUAGES_OFFERED = "Italiano · English · Українська";
 export const YEAR = 2026;
+
+export const LEGAL = {
+  name: "Daria Romanenko",
+  address: "[indirizzo completo, CAP, città]",
+  vat: "[P. IVA / codice fiscale]",
+  email: CONTACT.email,
+  hosting: "[nome del fornitore di hosting e posta]",
+};

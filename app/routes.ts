@@ -6,5 +6,6 @@ export default [
     index("routes/home.tsx"), // /it, /en, /uk
     route("tour", "routes/tour.tsx"), // /it/tour, /en/tour, /uk/tour
     route("about", "routes/about.tsx"), // /it/about, /en/about, /uk/about
+    route("privacy", "routes/privacy.tsx"), // /it/privacy, /en/privacy, /uk/privacy
   ]),
 ] satisfies RouteConfig;
