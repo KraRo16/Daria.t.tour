@@ -56,6 +56,13 @@ jobs:
             cp build/client/__spa-fallback.html build/client/index.html
           fi
 
+      - name: Upload Aruba build
+        uses: actions/upload-artifact@v4
+        with:
+          name: aruba-production-build
+          path: build/client/
+          retention-days: 7    
+
       - name: Inspect generated files
         if: always()
         run: |
