@@ -5,6 +5,7 @@ import { buildDay } from "~/lib/day";
 import { submitOrder } from "~/lib/order";
 import { useDay } from "~/state/day";
 import s from "./OrderDialog.module.css";
+import { Link } from "react-router";
 
 export interface OrderRequest {
   ids: string[]; // id туров (один тур или весь день)
@@ -64,6 +65,8 @@ function OrderBody({ order, lang, onClose }: { order: OrderRequest; lang: Lang; 
   const [f, setF] = useState<Record<Field, string>>({ name: "", phone: "", email: "", date: "", time: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [bot, setBot] = useState(false); // honeypot: человек его не видит и не заполняет
+  const [consent, setConsent] = useState(false);
+  const [consentErr, setConsentErr] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   const bind = (k: Field) => ({
@@ -90,9 +93,14 @@ function OrderBody({ order, lang, onClose }: { order: OrderRequest; lang: Lang; 
     ev.preventDefault();
     const errs = validate();
     setErrors(errs);
+    setConsentErr(!consent);
     const first = FIELDS.find((k) => errs[k]);
     if (first) {
       document.getElementById(`${uid}-${first}`)?.focus();
+      return;
+    }
+    if (!consent) {
+      document.getElementById(`${uid}-consent`)?.focus();
       return;
     }
     if (bot) {
@@ -101,7 +109,7 @@ function OrderBody({ order, lang, onClose }: { order: OrderRequest; lang: Lang; 
     }
     setStatus("sending");
     try {
-      await submitOrder({ ...f, lang, day: order.day, plan });
+      await submitOrder({ ...f, lang, day: order.day, plan, consent });
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -194,6 +202,33 @@ function OrderBody({ order, lang, onClose }: { order: OrderRequest; lang: Lang; 
           )}
         </div>
 
+        <div className={s.consent}>
+          <label>
+            <input
+              id={`${uid}-consent`}
+              type="checkbox"
+              checked={consent}
+              aria-invalid={consentErr || undefined}
+              onChange={(e) => {
+                setConsent(e.target.checked);
+                if (e.target.checked) setConsentErr(false);
+              }}
+            />
+            <span>
+              {t("order.consentPre")}
+              <Link to={`/${lang}/privacy`} target="_blank" rel="noopener">
+                {t("order.consentLink")}
+              </Link>
+              {t("order.consentPost")}
+            </span>
+          </label>
+          {consentErr && (
+            <span className={s.err} role="alert">
+              {t("order.errConsent")}
+            </span>
+          )}
+        </div>
+
         <input
           type="checkbox"
           name="botcheck"
@@ -213,9 +248,7 @@ function OrderBody({ order, lang, onClose }: { order: OrderRequest; lang: Lang; 
         <button type="submit" className={`btn ${s.submit}`} disabled={status === "sending"}>
           {status === "sending" ? t("order.sending") : t("order.submit")}
         </button>
-        <p className={s.legal}>
-          {t("order.legal")} {t("order.privacy")}
-        </p>
+        <p className={s.legal}>{t("order.legal")}</p>
       </form>
     </div>
   );

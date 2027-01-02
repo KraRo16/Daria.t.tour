@@ -1,0 +1,10 @@
+# Переименуйте этот файл в ".htaccess" и положите в папку api/ рядом с order.php.
+# Если после загрузки сайт отвечает ошибкой 500, удалите строку "Options -Indexes".
+Options -Indexes
+
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.sample.php">
+  Require all denied
+</Files>

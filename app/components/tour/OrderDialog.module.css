@@ -221,3 +221,8 @@
         animation: none;
     }
 }
+
+.consent { margin-top: 14px; font-size: 13px; color: var(--mut); }
+.consent label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.consent input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ac2); }
+.consent a { color: var(--ac-text); text-decoration: underline; text-underline-offset: 3px; }
