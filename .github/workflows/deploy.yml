@@ -38,7 +38,7 @@ jobs:
 
       - name: Build React project
         env:
-          BASE_PATH: /
+          BASE_PATH: /Daria.t.tour/
           VITE_SITE_URL: ${{ vars.SITE_URL }}
         run: |
           set -o pipefail
